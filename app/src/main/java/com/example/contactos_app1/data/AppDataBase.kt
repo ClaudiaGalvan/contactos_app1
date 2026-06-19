@@ -1,19 +1,25 @@
 package com.example.contactos_app1.data
 
-
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.contactos_app1.data.sync.SyncQueueDao
+import com.example.contactos_app1.data.sync.SyncQueueEntity
 
 @Database(
-    entities = [Contact::class],
-    version = 2,
+    entities = [
+        Contact::class,
+        SyncQueueEntity::class
+    ],
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun contactDao(): ContactDao
+
+    abstract fun syncQueueDao(): SyncQueueDao
 
     companion object {
 

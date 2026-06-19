@@ -365,11 +365,11 @@ fun ContactFormScreen(
                                 ladaError = false
                                 phone = input.removePrefix(matchedCountry.code).trim().filter { it.isDigit() }.take(15)
                             } else {
-                                phone = input.take(16)
+                                phone = input.take(10)
                             }
                         } else {
                             val filtered = input.filter { it.isDigit() }
-                            if (filtered.length <= 15) {
+                            if (filtered.length <= 10) {
                                 phone = filtered
                                 phoneExistsError = contacts.any { "${lada} ${phone}" == it.phone && it.id != id }
                                 phoneError = false
@@ -399,7 +399,7 @@ fun ContactFormScreen(
                 )
                 
                 if (ladaError) ErrorText("Lada no válida")
-                if (phoneError) ErrorText("Número inválido (7-15 dígitos)")
+                if (phoneError) ErrorText("El teléfono debe tener exactamente 10 dígitos")
                 if (phoneExistsError) ErrorText("Este número ya existe")
 
                 Spacer(modifier = Modifier.height(32.dp))
@@ -407,7 +407,7 @@ fun ContactFormScreen(
                 Button(
                     onClick = {
                         nameError = name.length < 3
-                        phoneError = phone.length < 7
+                        phoneError = phone.length < 10
                         ladaError = lada.isEmpty()
                         
                         if (!nameError && !phoneError && !ladaError && !phoneExistsError && !emailError && !emailExistsError) {
